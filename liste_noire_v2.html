@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liste Noire</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Rajdhani', sans-serif;
+    background: radial-gradient(circle at top, #0a0a0a, #000);
+    color: #fff;
+}
+header {
+    text-align: center;
+    padding: 50px;
+    background: black;
+    border-bottom: 1px solid red;
+}
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 60px;
+    letter-spacing: 8px;
+    color: red;
+    text-shadow: 0 0 20px red;
+}
+header p {
+    color: #aaa;
+    font-size: 18px;
+}
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    border-bottom: 1px solid red;
+}
+.nav button {
+    background: transparent;
+    border: 1px solid red;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+.container, .courses {
+    padding: 40px;
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.active {
+    display: grid;
+}
+.card {
+    background: linear-gradient(145deg, #0d0d0d, #050505);
+    border: 1px solid #222;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+    border-radius: 12px;
+}
+.card:hover {
+    border-color: red;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 20px red;
+}
+.name {
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.status {
+    font-size: 14px;
+    color: #888;
+}
+.section {
+    padding: 40px;
+    border-top: 1px solid red;
+}
+.section h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>LISTE NOIRE</h1>
+    <p>"Tu conduis… ou tu meurs."</p>
+</header>
+
+<div class="nav">
+    <button onclick="showTab('list')">Liste</button>
+    <button onclick="showTab('courses')">Courses à venir</button>
+</div>
+
+<div id="list" class="container active">
+    <div class="card" onclick="openModal('Enima','Elegy RH7 - Remus2','Pilote Elite','Extrême')"><div class="name">1. Enima</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Calmain','Elegy RH7','Pilote','Élevé')"><div class="name">2. Calmain</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('LB','Calico GTF','Pilote','Élevé')"><div class="name">3. LB</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Busa','Elegy RH6','Pilote','Élevé')"><div class="name">4. Busa</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Jeeve','Penumbra Retro','Pilote','Moyen')"><div class="name">5. Jeeve</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Deejay','Jester Classique','Pilote','Moyen')"><div class="name">6. Deejay</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Kai','Banshee 900R','Pilote','Moyen')"><div class="name">7. Kai</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Ulyce','Ruiner ZZ8','Pilote','Moyen')"><div class="name">8. Ulyce</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Namuro','Rumina','Pilote','Moyen')"><div class="name">9. Namuro</div><div class="status">Actif</div></div>
+    <div class="card" onclick="openModal('Trigga','Mogul RS','Pilote','Élevé')"><div class="name">10. Trigga</div><div class="status">Actif</div></div>
+ <div class="card" onclick="openModal('Wich','Remus2','Pilote','Faible')"><div class="name">11. Wich</div><div class="status">Actif</div></div>   
+<div class="card" onclick="openModal('Allon','Calico GTF','Pilote','Faible')"><div class="name">12. Allon</div><div class="status">Actif</div></div>
+</div>
+<div id="courses" class="courses">
+    <div class="card">
+        <div class="name">Wich VS Trigga</div>
+        <div class="status">Les Deux Ponts</div>
+    </div>
+
+    <div class="card">
+        <div class="name">Kai VS Deejay</div>
+        <div class="status">Les Deux Ponts</div>
+    </div>
+</div>
+</div><div class="section">
+    <h2>RÈGLES</h2>
+    <p>Seul les challenger peuvent tenter de gravir la liste</p>
+    <p>Il est interdit de se procurer la liste ou de la prendre en photo</p>
+    <p>Une fois perdu tu prend la place dans la liste du dernier pilote que t'a battu</p>
+    <p>Un pilote battu par un challenger perd automatiquement une place</p>
+    <p>Un participant peut tenter sa chance 1 fois par semaine</p>
+    <p>Parler de la liste a un flic c'est se mettre toute la liste et ses associes a dos</p>
+</div>
+
+<div class="section">
+    <h2>ARCHIVES</h2>
+    <p>Trigga VS Derro → Gagnant : Trigga</p>
+    <p>Enima VS Calmain → Gagnant : Enima</p>
+    <p>Deejay VS Busa → Gagnant : Busa</p>
+    <p>Wich VS Allon → Gagnant : Wich</p>
+</div>
+
+<div id="modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);justify-content:center;align-items:center;">
+  <div style="background:#111;padding:30px;border:1px solid red;text-align:center;">
+    <div id="modalContent"></div>
+    <div onclick="closeModal()" style="margin-top:20px;cursor:pointer;border:1px solid red;padding:10px;">FERMER</div>
+  </div>
+</div>
+
+<script>
+function showTab(tab) {
+    document.getElementById('list').classList.remove('active');
+    document.getElementById('courses').classList.remove('active');
+    document.getElementById(tab).classList.add('active');
+}
+
+function getDangerColor(danger){
+    if(danger === "Extrême") return "red";
+    if(danger === "Élevé") return "orange";
+    if(danger === "Moyen") return "yellow";
+    if(danger === "Faible") return "lightgreen";
+    return "white";
+}
+
+function openModal(name, vehicule, role, danger){
+    document.getElementById('modal').style.display = 'flex';
+    document.getElementById('modalContent').innerHTML = `
+        <h2>${name}</h2>
+        <p><strong>Véhicule :</strong> ${vehicule}</p>
+        <p><strong>Rôle :</strong> ${role}</p>
+        <p><strong>Danger :</strong> <span style="color:${getDangerColor(danger)};font-weight:bold;">${danger}</span></p>
+    `;
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
